@@ -59,6 +59,7 @@ bs.wikiexplorer.ui.Panel.prototype.makeGrid = function () {
 				type: 'url',
 				urlProperty: 'page_link',
 				valueParser: ( val ) => val.length > 35 ? val.slice( 0, 34 ) + '...' : val, // Truncate long titles
+				exportValue: ( val ) => val, // Full title in exports
 				filter: {
 					type: 'string'
 				},
@@ -112,6 +113,7 @@ bs.wikiexplorer.ui.Panel.prototype.makeGrid = function () {
 				headerText: mw.message( 'bs-wikiexplorer-last-comment' ).text(),
 				type: 'text',
 				valueParser: ( val ) => val.length > 35 ? val.slice( 0, 34 ) + '...' : val, // Truncate long comments
+				exportValue: ( val ) => val, // Full comment in exports
 				filter: {
 					type: 'string'
 				},
@@ -262,54 +264,9 @@ bs.wikiexplorer.ui.Panel.prototype.makeGrid = function () {
 			exportable: true,
 			columns: columns,
 			store: this.store,
-			provideExportData: () => {
-				const visibleColumns = this.grid.visibleColumns;
-
-				const exportDfd = $.Deferred(),
-					store = new bs.wikiexplorer.store.WikiExplorer( {
-						pageSize: 99999,
-						filter: {},
-						sorter: {
-							page_title: {
-								direction: 'ASC'
-							}
-						}
-					} );
-				store.loadAll().done( ( response ) => {
-					const $table = $( '<table>' );
-
-					// Build header row with visible columns
-					const $headerRow = $( '<tr>' );
-
-					visibleColumns.forEach( ( columnKey ) => {
-						const headerText = this.grid.columns[ columnKey ].headerText;
-						$headerRow.append( $( '<td>' ).text( headerText ) );
-					} );
-					const $thead = $( '<thead>' ).append( $headerRow );
-
-					// Build data rows with visible columns
-					const $tbody = $( '<tbody>' );
-					for ( const id in response ) {
-						if ( !response.hasOwnProperty( id ) ) {
-							continue;
-						}
-						const record = response[ id ];
-						const $row = $( '<tr>' );
-						visibleColumns.forEach( ( columnKey ) => {
-							$row.append( $( '<td>' ).text( record[ columnKey ] ) );
-						} );
-						$tbody.append( $row );
-					}
-
-					$table.append( $thead, $tbody );
-
-					exportDfd.resolve( '<table>' + $table.html() + '</table>' );
-				} ).fail( () => {
-					exportDfd.reject( 'Failed to load data' );
-				} );
-
-				return exportDfd.promise();
-			}
+			// Export all rows matching the current filters and sorting, with the visible columns
+			provideExportData: () => this.grid.getExportData(),
+			showExportCount: true
 		};
 
 		this.grid = new OOJSPlus.ui.data.GridWidget( gridCfg );

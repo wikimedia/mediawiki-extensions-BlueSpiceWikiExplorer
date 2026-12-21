@@ -1,16 +1,24 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"bs-wikiexplorer-extension-description": "مضمون معیار نال ترتیب ݙیو",
 	"bs-wikiexplorer-page-title": "عنوان",
 	"bs-wikiexplorer-page-namespace": "ناں جاہ",
 	"bs-wikiexplorer-creation-date": "بݨاوݨ دی تریخ",
+	"bs-wikiexplorer-is-redirect": "ری ڈائریکٹ ہے",
 	"bs-wikiexplorer-last-comment": "چھیکڑی تبصرہ",
+	"bs-wikiexplorer-last-edit-time": "آخری سودھ تاریخ",
 	"bs-wikiexplorer-page-size": "سائز",
+	"bs-wikiexplorer-last-author": "آخری سودھݨ آلا",
 	"bs-wikiexplorer-categories": "ونکیاں",
+	"bs-wikiexplorer-linked-files": "لنک تھئیاں فائلاں",
 	"bs-wikiexplorer-linked-pages": "لنک تھئے ورقے",
+	"apihelp-bs-wikiexplorer-store-param-metaLoaded": "API پیرامیٹر ݙساوݨ کیتے جو MetaData پہلے توں لوڈ تھی ڳئے۔",
+	"apihelp-bs-wikiexplorer-store-summary": "ایکسٹینشن WikiExplorer کیتے سارا ڈیٹا ݙیندی ہے",
 	"bs-wikiexplorer-icon-bool-true-aria-label": "پڑتال تھئے",
 	"bs-wikiexplorer-icon-bool-false-aria-label": "پڑتال کائنی تھئے"
 }
